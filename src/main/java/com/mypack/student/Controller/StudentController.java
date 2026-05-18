@@ -1,0 +1,32 @@
+package com.mypack.student.Controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.mypack.student.Entity.Student;
+import com.mypack.student.Service.StudentService;
+
+@RestController
+public class StudentController {
+
+
+    @Autowired
+    StudentService service;
+
+
+    @PostMapping("/savestudents")
+   public List<Student> saveStudents(@RequestBody List<Student> students){
+        return service.saveStudents(students);
+    }
+
+    @GetMapping("/getstudents")
+    public List<Student> getStudents(){
+        return service.getStudents();
+    }
+
+}
