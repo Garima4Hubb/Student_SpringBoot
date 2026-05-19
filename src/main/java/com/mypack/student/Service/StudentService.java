@@ -21,4 +21,8 @@ public class StudentService {
     public List<Student> getStudents(){
         return repository.findAll();
     }
+
+    public Student getStudentById(Long id){
+        return repository.findById(id).orElseThrow(()-> new RuntimeException("Student not found"));
+    }
 }
